@@ -25,6 +25,8 @@ https://github.com/user-attachments/assets/77fd7db5-8fb3-4cfe-a8da-0db06e161c40
 7. [협업 방식](#-협업-방식)
 8. [구조와 명령어](#-구조와-명령어)
 
+**[최종 제출 자료 7개 항목 바로가기](docs/team.md#자료-목록)**
+
 ### 📝 주요 문서
 
 | 구분 | 문서                                                                       | 기여자     |
