@@ -6,6 +6,8 @@
 
 [판매사 콘솔 열기](https://finveric.vercel.app/client/) · [감독기관 화면 열기](https://finveric.vercel.app/auditor/)
 
+[Figma 화면과 디자인 시스템](https://www.figma.com/design/TFJXm1nmMM7H45R3j4osg9?node-id=0-1) · [Figma 프로토타입 실행](https://www.figma.com/proto/TFJXm1nmMM7H45R3j4osg9/FINVERIC-%C2%B7-%ED%99%94%EB%A9%B4-%ED%9D%90%EB%A6%84%EA%B3%BC-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C?node-id=8-3778&starting-point-node-id=8%3A3778)
+
 ![FINVERIC 핀베릭 — 투자상품 판매 기록 검증 플랫폼](docs/assets/cover.png)
 
 ## 🎬 시연 영상
@@ -25,7 +27,7 @@ https://github.com/user-attachments/assets/77fd7db5-8fb3-4cfe-a8da-0db06e161c40
 7. [협업 방식](#-협업-방식)
 8. [구조와 명령어](#-구조와-명령어)
 
-**[최종 제출 자료 7개 항목 바로가기](docs/team.md#자료-목록)**
+**[최종 제출 자료 7개 항목](docs/team.md#자료-목록)**
 
 ### 📝 주요 문서
 
@@ -105,40 +107,7 @@ https://github.com/user-attachments/assets/77fd7db5-8fb3-4cfe-a8da-0db06e161c40
 
 ## 👥 팀원 소개
 
-<div align="center">
-<table>
-  <tr>
-    <th>&lt;이름&gt;</th>
-    <th>&lt;이름&gt;</th>
-    <th>&lt;이름&gt;</th>
-  </tr>
-  <tr>
-    <th>개발</th>
-    <th>자료조사</th>
-    <th>발표 자료·영상</th>
-  </tr>
-  <tr>
-    <td>
-      - ZKP 회로와 원장 컨트랙트<br>
-      - Fastify API와 웹(진입·판매사 콘솔·증권사 앱 예시·감독기관)<br>
-      - Vercel·Docker 실행 환경<br>
-      - 기술 문서, 그림, 화면 캡처
-    </td>
-    <td>
-      - 경쟁 서비스·제도 조사<br>
-      - 선행 사례와 차별화 근거<br>
-      - 발표 근거 자료 정리
-    </td>
-    <td>
-      - 발표 PPT와 대본<br>
-      - 시연 영상 촬영·편집<br>
-      - 발표 흐름 정리
-    </td>
-  </tr>
-</table>
-</div>
-
-역할, 자료 위치, 서로 넘겨줄 것은 [팀 운영과 자료 정리](docs/team.md)에 있다.
+[팀원별 역할과 실제 기여](docs/team.md#역할), [팀원별 AI 활용 기록](docs/team.md#팀원별-ai-활용-기록)을 확인한다.
 
 ## 🧰 기술 스택
 
@@ -198,8 +167,7 @@ npm run dev
 
 ### 역할 분담
 
-- **개발(1명).** 회로, 원장, API, 웹, 배포, 기술 문서, 그림과 화면 캡처를 맡는다.
-- **자료조사·발표 자료·영상(2명).** 조사 결과는 [시장 조사](docs/market-research.md)에 반영한다. 발표 자료의 위치는 [팀 운영](docs/team.md)의 자료 표에 적는다.
+- 팀원별 역할과 발표 자료 위치는 [팀 운영 문서](docs/team.md)에 적는다.
 - 팀원은 Docker로 각자 시연 환경을 띄운다. 그림과 캡처는 `docs/assets/`에서 가져다 쓴다.
 
 ### 개발

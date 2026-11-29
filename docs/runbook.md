@@ -1,6 +1,6 @@
 # MVP 실행과 시연
 
-2026-11-13. 원장 v5. 현재 시연 환경은 로컬 Anvil이다. 외부 시연은 Vercel과 Sepolia로 배포한다. Sepolia 배포는 테스트 ETH 충전을 기다린다. [배포 문서](deploy.md)
+원장 v5를 사용한다. 로컬에서는 Anvil에서 실행한다. 공개 시연 환경과 계약 주소는 [배포 문서](deploy.md#sepolia-계약과-재현)를 따른다.
 
 웹은 페이지 네 개다. 진입 화면(`/`), 판매사 콘솔(`/client/`), 증권사 앱 예시(`/channel/`), 감독기관 화면(`/auditor/`)이다. client와 auditor는 서로 링크하지 않는다. 사이드 메뉴의 **처음 화면**으로 진입 화면에 돌아가 다른 페이지를 연다. 판매사 콘솔 사이드바 하단의 **증권사 앱 예시**와 **API 문서**는 새 탭으로 열린다. [결정 기록](adr/0006-seller-console-and-single-web-app.md), [0007](adr/0007-openapi-and-channel-sample-app.md)
 
@@ -81,7 +81,7 @@ curl -H "authorization: Bearer $FINVERIC_KEY" http://localhost:3001/api/sales
 | 코어 검사 | 진단 기준 검사, 기준 해시, 판정 계산을 검사한다. |
 | 감독기관 대조 | 모든 화면이 지정 RPC의 원장에서 읽는다. 분쟁 조회에서 판매사 제출 자료를 받을 때만 판매사 API에 GET을 보낸다. |
 
-`npm run contracts:test`, `npm test`, `npm run build`로 재현한다. 통합 테스트는 별도 포트와 임시 디렉터리를 사용한다. 기본 시연 원장의 데이터를 바꾸지 않는다. 증명 키를 다른 폴더에 두고 검사하려면 `FINVERIC_ZK_DIR`을 지정한다.
+새 체크아웃에서 `npm ci`, `npm run zk:setup`, `npm run contracts:build` 순으로 실행한다. 그 뒤 `npm run contracts:test`, `npm test`, `npm run build`로 재현한다. 통합 테스트의 Anvil과 기록 저장소는 별도 포트와 임시 디렉터리를 사용한다. 증명 키를 다른 폴더에 두고 검사하려면 `FINVERIC_ZK_DIR`을 지정한다.
 
 ## Sepolia와 외부 배포
 

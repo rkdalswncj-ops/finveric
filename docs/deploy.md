@@ -18,7 +18,30 @@
 ## 현재 상태
 
 - 공개 시연은 Vercel, Upstash Redis, Sepolia를 쓴다.
-- Sepolia 원장의 공개 배포 설정과 증명 파일은 `deploy/sepolia/`에 있다.
+- Sepolia 원장의 [공개 배포 설정](../deploy/sepolia/deployment.json)과 증명 파일은 `deploy/sepolia/`에 있다.
+
+## Sepolia 계약과 재현
+
+체인 ID는 11155111이다. Etherscan 계약 탭에서는 두 계약의 소스 인증이 표시되지 않는다. 배포 소스, 설정과 아래 거래로 코드를 대조할 수 있다.
+
+| 계약 | 주소 | 소스와 배포 거래 |
+| --- | --- | --- |
+| FundLedger | [`0x2911aac787a7a4bfabcfd50be30a888591850258`](https://sepolia.etherscan.io/address/0x2911aac787a7a4bfabcfd50be30a888591850258#code) | [원장 소스](../contracts/src/FundLedger.sol) · [배포 거래](https://sepolia.etherscan.io/tx/0x8bc83ad50a5a44b083325c392eb22e0a6d6a6a60646de0bcb421d76dd413cfec) |
+| Groth16Verifier | [`0x18dd12f1d5ce7de67b5290c0bde735cb5d6c593f`](https://sepolia.etherscan.io/address/0x18dd12f1d5ce7de67b5290c0bde735cb5d6c593f#code) | [소스 생성용 배포 증명 키](../deploy/sepolia/suitability.zkey) · [배포 거래](https://sepolia.etherscan.io/tx/0xc7a6f328b85296e6a5a86213192de82af429596ea8adfc0f6dbd529989a9e751) |
+
+별도 체크아웃에서 배포본으로 Verifier 소스를 생성한다. [Foundry 설정](../foundry.toml)은 Solidity 0.8.30, 최적화 200회, via IR을 쓴다.
+
+```bash
+npm ci
+npx --no-install snarkjs zkey export solidityverifier deploy/sepolia/suitability.zkey contracts/src/Groth16Verifier.sol
+npm run contracts:build
+```
+
+1. 로컬 빌드 산출물의 생성 바이트코드를 증명 계약의 배포 거래 입력과 비교한다.
+2. 원장 산출물에는 Verifier 주소, 판매사·승인·고객·인프라 주소, 숙려 시간 순으로 생성자 인자를 ABI 인코딩해 붙인다. 값은 공개 배포 설정, 순서는 [배포 코드](../scripts/deploy.ts)를 따른다. 결과를 원장 배포 거래 입력과 비교한다.
+3. Sepolia RPC로 읽은 두 계약의 바이트코드에 Keccak-256을 적용한다. 결과를 공개 배포 설정의 `ledgerCodeHash`, `verifierCodeHash`와 각각 비교한다.
+
+실행 결과는 [제출 전 통합 검증](qa/2026-11-29.md#제출-전-통합-검증)에 있다.
 
 ## 배포 순서
 
